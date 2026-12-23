@@ -13,13 +13,13 @@ jobs:
       - name: echo
         run: echo "Starting https request"
       - name: cloudsso
-        uses: fjogeleit/http-request-action@v1.5.0
+        uses: fjogeleit/http-request-action@0cc64a557926c9815e27a2fd39ececf836cbe7f5 # v1.5.0
         id: ciscosso
         with:
           url: 'https://cloudsso.cisco.com/as/token.oauth2?grant_type=client_credentials&client_id=${{secrets.client_id}}&client_secret=${{secrets.client_secret}}'
           method: POST
       - name : PubHub API
-        uses: fjogeleit/http-request-action@v1.5.0
+        uses: fjogeleit/http-request-action@0cc64a557926c9815e27a2fd39ececf836cbe7f5 # v1.5.0
         with:
           url: 'https://api.cisco.com/api/v1.0/projects/sync/${{secrets.project_id}}/'
           timeout: 60000
